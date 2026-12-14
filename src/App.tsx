@@ -7,6 +7,7 @@ import Index from "./pages/Index";
 import Products from "./pages/Products";
 import DrinkingWater from "./pages/DrinkingWater";
 import SwimmingPool from "./pages/SwimmingPool";
+import DosingSystems from "./pages/DosingSystems";
 import ProductDetail from "./pages/ProductDetail";
 import NotFound from "./pages/NotFound";
 import ScrollToTop from "./components/ScrollToTop";
@@ -31,6 +32,7 @@ const App = () => (
           <Route path="/products" element={<Products />} />
           <Route path="/products/drinking-water" element={<DrinkingWater />} />
           <Route path="/products/swimming-pool" element={<SwimmingPool />} />
+          <Route path="/products/dosing-systems" element={<DosingSystems />} />
           <Route path="/products/:productId" element={<ProductDetail />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />

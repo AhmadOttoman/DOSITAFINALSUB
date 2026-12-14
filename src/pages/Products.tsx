@@ -1,7 +1,7 @@
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { Link } from "react-router-dom";
-import { Droplets, FlaskConical, Waves } from "lucide-react";
+import { Droplets, Waves } from "lucide-react";
 
 const Products = () => {
   const categories = [
@@ -9,19 +9,13 @@ const Products = () => {
       id: "drinking-water",
       title: "Drinking Water",
       path: "/products/drinking-water",
-      icon: <Droplets className="h-16 w-16 text-primary" strokeWidth={1.25} />,
+      icon: <Droplets className="h-16 w-16 text-primary" strokeWidth={1.25} aria-hidden />,
     },
     {
       id: "swimming-pool",
       title: "Swimming Pool",
       path: "/products/swimming-pool",
-      icon: <Waves className="h-16 w-16 text-primary" strokeWidth={1.25} />,
-    },
-    {
-      id: "dosing-systems",
-      title: "Dosing Systems",
-      path: "/products/dosing-systems",
-      icon: <FlaskConical className="h-16 w-16 text-primary" strokeWidth={1.25} />,
+      icon: <Waves className="h-16 w-16 text-primary" strokeWidth={1.25} aria-hidden />,
     },
   ];
 
@@ -46,22 +40,24 @@ const Products = () => {
       {/* Categories */}
       <section className="pb-32">
         <div className="mx-auto max-w-6xl px-6">
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-8 md:grid-cols-2">
             {categories.map((category) => (
               <Link
                 key={category.id}
                 to={category.path}
-                className="group relative flex flex-col overflow-hidden rounded-[2.5rem] bg-secondary p-12 transition-all duration-500 hover:shadow-2xl"
+                className="group block rounded-[2.5rem] outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
               >
-                <div className="mb-12 flex h-56 items-center justify-center rounded-2xl bg-white">
-                  {category.icon}
-                </div>
-                <h2 className="text-3xl md:text-4xl font-bold uppercase tracking-tight text-engineering-navy">
-                  {category.title}
-                </h2>
-                <div className="mt-8 inline-flex items-center text-sm font-bold uppercase tracking-widest text-primary">
-                  View Products
-                </div>
+                <article className="relative flex h-full flex-col overflow-hidden rounded-[2.5rem] bg-secondary p-12 transition-all duration-500 group-hover:shadow-2xl">
+                  <div className="mb-12 flex h-56 items-center justify-center rounded-2xl bg-white">
+                    {category.icon}
+                  </div>
+                  <h2 className="text-3xl font-bold uppercase tracking-tight text-engineering-navy md:text-4xl">
+                    {category.title}
+                  </h2>
+                  <span className="mt-auto inline-flex items-center pt-8 text-sm font-bold uppercase tracking-widest text-primary">
+                    View Products
+                  </span>
+                </article>
               </Link>
             ))}
           </div>

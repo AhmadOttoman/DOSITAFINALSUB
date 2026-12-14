@@ -10,8 +10,11 @@ import dosuvSystems1 from "@/assets/dosuv-systems-1.png";
 import dosuvSystems2 from "@/assets/dosuv-systems-2.png";
 import heaterSystems1 from "@/assets/heater-systems-1.png";
 import heaterSystems2 from "@/assets/heater-systems-2.png";
-import dosingSystemsImage from "@/assets/dosing-systems.jpg";
-import { Zap, Atom, Thermometer, FlaskConical, Droplets, Gauge } from "lucide-react";
+import dosingSystemsImg from "@/assets/dosing-systems.jpg";
+import circulationPumpsImg from "@/assets/circulation-pumps.jpg";
+import treatmentSystemsImg from "@/assets/treatment-systems.jpg";
+import heroEquipmentImg from "@/assets/hero-equipment.jpg";
+import { Zap, Atom, Thermometer, FlaskConical, Gauge, Layers, SlidersHorizontal } from "lucide-react";
 
 export interface Product {
   id: string;
@@ -30,8 +33,6 @@ export interface Product {
   safetyInstallationBullets?: string[];
   safetyInstallationTitle?: string;
   productImages?: string[];
-  /** When set, the product page lists these instead of specifications and manuals. */
-  subProducts?: Product[];
   backPath?: string;
   backLabel?: string;
 }
@@ -135,65 +136,32 @@ export const drinkingWaterProducts: Product[] = [
   copperSilverIonizationProduct,
 ];
 
-const dosingBack = {
-  backPath: "/products/dosing-systems",
-  backLabel: "Back to Dosing Systems",
-};
-
-export const dosingSystemProducts: Product[] = [
-  {
-    id: "chemical-dosing-pumps",
-    title: "Chemical Dosing Pumps",
-    description:
-      "Metering pumps for controlled chemical injection into drinking water, process water, and pool circuits.",
-    image: dosingSystemsImage,
-    icon: <FlaskConical className="h-8 w-8 text-primary" />,
-    features: [],
-    overviewTitle: "Overview",
-    introduction:
-      "Chemical dosing pumps meter treatment chemicals into a water line at a set rate, so residual and water chemistry stay inside the operating range.\n\nUnits are built for continuous duty, with in-house control electronics, adjustable output, and protection against loss of flow and overdose.",
-    ...dosingBack,
-  },
-  {
-    id: "chlorine-dosing-systems",
-    title: "Chlorine Dosing Systems",
-    description:
-      "Chlorine dosing for residual control in potable water and swimming pool circuits.",
-    image: dosingSystemsImage,
-    icon: <Droplets className="h-8 w-8 text-primary" />,
-    features: [],
-    overviewTitle: "Overview",
-    introduction:
-      "Chlorine dosing systems inject disinfectant in proportion to flow or to a measured residual, keeping the circuit inside the required range.\n\nControllers are programmable for rate and time, with optional flow input and building-management connection.",
-    ...dosingBack,
-  },
-  {
-    id: "ph-dosing-systems",
-    title: "pH Dosing Systems",
-    description: "Acid and alkali dosing for stable pH in treatment and pool applications.",
-    image: dosingSystemsImage,
-    icon: <Gauge className="h-8 w-8 text-primary" />,
-    features: [],
-    overviewTitle: "Overview",
-    introduction:
-      "pH dosing systems add acid or alkali against a measured value, holding pH steady for disinfection performance and equipment protection.\n\nThe controller supports setpoint dosing, a start delay, and an alarm on overfeed.",
-    ...dosingBack,
-  },
-];
-
 export const dosingSystemsProduct: Product = {
   id: "dosing-systems",
   title: "Dosing Systems",
   description:
-    "Precision chemical dosing for drinking water, process water, and swimming pools, with in-house control electronics.",
-  image: dosingSystemsImage,
+    "Precision chemical dosing systems engineered for accurate, automated water treatment across potable water, swimming pools, and industrial facilities.",
+  image: dosingSystemsImg,
   icon: <FlaskConical className="h-8 w-8 text-primary" />,
-  features: [],
+  features: [
+    "High-accuracy proportional chemical dosing",
+    "Chemical-resistant PVDF, PTFE, and SS316 wetted parts",
+    "Automated pH, ORP, and chlorine feedback control",
+    "Pre-engineered skid-mounted and modular configurations",
+    "BMS and 4–20 mA signal integration",
+    "Built-in low-level and pressure safety protection",
+  ],
   overviewTitle: "Overview",
-  introduction: `Dosing systems meter treatment chemicals into a water supply at a controlled rate, holding disinfectant residual and water chemistry inside the range a site requires.
+  introduction: `Dosita chemical dosing systems deliver precise, repeatable injection of treatment chemicals to maintain optimal water chemistry across drinking water networks, swimming pools, cooling loops, and industrial processes.
 
-Dosita designs & builds the control electronics in-house, with programmable dosing, layered protection, and options for flow input & building-management integration. The range covers drinking water, process water, & swimming pools, in standard units and custom-built stations.`,
-  subProducts: dosingSystemProducts,
+Engineered with corrosion-resistant materials and intelligent control options, our dosing range minimizes chemical waste while ensuring consistent regulatory compliance and reliable long-term operation.
+
+Explore our specialized dosing products below to select individual metering pumps, complete pre-assembled dosing skids, or automated monitoring and control panels tailored to your installation.`,
+  productImages: [
+    circulationPumpsImg,
+    treatmentSystemsImg,
+    heroEquipmentImg,
+  ],
 };
 
 export const swimmingPoolProducts: Product[] = [
@@ -235,4 +203,119 @@ export const swimmingPoolProducts: Product[] = [
   },
   dosuvSystemsPoolProduct,
   copperSilverIonizationProduct,
+  dosingSystemsProduct,
+];
+
+export const dosingSystemsSubProducts: Product[] = [
+  {
+    id: "chemical-dosing-pumps",
+    title: "Chemical Dosing Pumps",
+    description:
+      "Solenoid and motor-driven metering pumps delivering precise, repeatable chemical injection across low- and high-pressure water systems.",
+    image: circulationPumpsImg,
+    icon: <Gauge className="h-8 w-8 text-primary" />,
+    features: [
+      "Electromagnetic and mechanical diaphragm options",
+      "Wide turndown ratio with fine stroke adjustment",
+      "PVDF, PP, and SS316 pump head configurations",
+      "Proportional dosing via pulse or 4–20 mA input",
+      "Dry-running and low-level protection",
+      "IP65-rated corrosion-resistant housing",
+    ],
+    overviewTitle: "Overview",
+    introduction: `Dosita chemical dosing pumps are engineered for accurate metering of disinfectants, pH adjusters, coagulants, and scale inhibitors in residential, commercial, and municipal water treatment systems.
+
+Available in both compact solenoid-driven models and heavy-duty motor-driven configurations, each unit provides reliable repeatability against varying system backpressures with minimal maintenance requirements.`,
+    specificationBullets: [
+      "Flow rate range from 0.5 L/h up to 1,000 L/h depending on pump series.",
+      "Operating discharge pressures up to 16 bar for demanding injection points.",
+      "Wetted components available in PVDF, PTFE diaphragm, ceramic balls, and SS316.",
+      "Manual, pulse (water meter), and analog 4–20 mA proportional control modes.",
+      "Level switch input for automatic pump stop on low chemical tank level.",
+      "Power supply options: 220–240V single-phase and 380–415V three-phase (50/60 Hz).",
+    ],
+    safetyInstallationTitle: "Safety & Installation Notes",
+    safetyInstallationBullets: [
+      "Verify chemical compatibility of the selected pump head, seals, and tubing prior to commissioning.",
+      "Install a backpressure and pressure relief valve on the discharge line for safe, accurate dosing.",
+      "Mount the pump in a ventilated area protected from direct sunlight and extreme ambient temperatures.",
+    ],
+    productImages: [dosingSystemsImg],
+    backPath: "/products/dosing-systems",
+    backLabel: "Back to Dosing Systems",
+  },
+  {
+    id: "dosing-skids-tanks",
+    title: "Dosing Skids & Tanks",
+    description:
+      "Pre-assembled chemical storage tanks, mixers, and turnkey dosing skids built for rapid installation and safe chemical handling.",
+    image: treatmentSystemsImg,
+    icon: <Layers className="h-8 w-8 text-primary" />,
+    features: [
+      "Turnkey factory-tested skid assemblies",
+      "UV-stabilized HDPE chemical tanks with bunds",
+      "Duty/standby pump manifold configurations",
+      "Integrated calibration columns and pressure gauges",
+      "Electric agitators for chemical preparation",
+      "Custom sizing for commercial and municipal plants",
+    ],
+    overviewTitle: "Overview",
+    introduction: `Our chemical dosing skids and tank packages combine storage, mixing, metering, and safety instrumentation onto a single corrosion-resistant frame for plug-and-play site installation.
+
+Every skid is pressure-tested before delivery and can be customized with single or duty/standby pumps, secondary containment bunds, calibration pots, and local control panels to match project specifications.`,
+    specificationBullets: [
+      "Standard HDPE chemical tank capacities from 100 L to 2,000 L, with custom capacities available.",
+      "Corrosion-resistant PP, PVC, or SS316 skid frames and piping manifolds.",
+      "Duty/standby dosing pump arrangement with isolation valves and Y-strainers.",
+      "Integrated calibration cylinder, pulsation dampener, and pressure relief valve options.",
+      "High-speed or slow-speed chemical mixers with SS316 or coated shafts.",
+      "Secondary containment spill bunds and dual-stage level switches for operator safety.",
+    ],
+    safetyInstallationTitle: "Safety & Installation Notes",
+    safetyInstallationBullets: [
+      "Position the dosing skid on a flat, chemical-resistant floor surface with adequate service clearance.",
+      "Ensure separate containment and ventilation when installing incompatible chemicals (such as acids and sodium hypochlorite).",
+      "Flush and hydrostatically verify all suction and discharge connections before introducing chemical reagents.",
+    ],
+    productImages: [dosingSystemsImg, heroEquipmentImg],
+    backPath: "/products/dosing-systems",
+    backLabel: "Back to Dosing Systems",
+  },
+  {
+    id: "dosing-controllers-analyzers",
+    title: "Dosing Controllers & Analyzers",
+    description:
+      "Automated water quality monitoring and proportional dosing controllers for continuous pH, ORP, conductivity, and chlorine regulation.",
+    image: heroEquipmentImg,
+    icon: <SlidersHorizontal className="h-8 w-8 text-primary" />,
+    features: [
+      "Multi-parameter pH, ORP, chlorine, and conductivity monitoring",
+      "PID and proportional pump control outputs",
+      "Flow-cell sensor assemblies with sample valves",
+      "Alarm relays and overdose time-out protection",
+      "Modbus / BMS communication capability",
+      "Backlit digital interface with guided calibration",
+    ],
+    overviewTitle: "Overview",
+    introduction: `Dosita dosing controllers and online water analyzers provide continuous real-time measurement and automated feedback control for chemical dosing installations.
+
+By pairing precision electrodes with intelligent proportional and PID control algorithms, the controller maintains target disinfectant and pH levels automatically while protecting downstream equipment from under- or over-dosing.`,
+    specificationBullets: [
+      "Supported parameters include pH, ORP (Redox), free/total chlorine, conductivity, and temperature.",
+      "Multiple relay, pulse frequency, and 4–20 mA analog outputs for direct pump control.",
+      "Transparent acrylic flow cell with built-in flow switch and sample draw-off valve.",
+      "Configurable overdose timer, flow-loss interlock, and chemical tank low-level alarms.",
+      "Optional RS485 Modbus RTU and BMS integration for centralized facility monitoring.",
+      "IP65 wall-mounted enclosure engineered for humid plant-room environments.",
+    ],
+    safetyInstallationTitle: "Safety & Installation Notes",
+    safetyInstallationBullets: [
+      "Connect the flow-switch interlock to halt chemical dosing automatically whenever circulation flow stops.",
+      "Calibrate pH, ORP, and chlorine probes periodically using certified buffer solutions.",
+      "Route low-voltage sensor cables separately from high-voltage pump power lines to prevent signal interference.",
+    ],
+    productImages: [dosingSystemsImg, treatmentSystemsImg],
+    backPath: "/products/dosing-systems",
+    backLabel: "Back to Dosing Systems",
+  },
 ];
