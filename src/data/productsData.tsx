@@ -10,7 +10,8 @@ import dosuvSystems1 from "@/assets/dosuv-systems-1.png";
 import dosuvSystems2 from "@/assets/dosuv-systems-2.png";
 import heaterSystems1 from "@/assets/heater-systems-1.png";
 import heaterSystems2 from "@/assets/heater-systems-2.png";
-import { Zap, Atom, Thermometer } from "lucide-react";
+import dosingSystemsImage from "@/assets/dosing-systems.jpg";
+import { Zap, Atom, Thermometer, FlaskConical, Droplets, Gauge } from "lucide-react";
 
 export interface Product {
   id: string;
@@ -29,6 +30,10 @@ export interface Product {
   safetyInstallationBullets?: string[];
   safetyInstallationTitle?: string;
   productImages?: string[];
+  /** When set, the product page lists these instead of specifications and manuals. */
+  subProducts?: Product[];
+  backPath?: string;
+  backLabel?: string;
 }
 
 export const uvSystemsProduct: Product = {
@@ -129,6 +134,67 @@ export const drinkingWaterProducts: Product[] = [
   uvSystemsProduct,
   copperSilverIonizationProduct,
 ];
+
+const dosingBack = {
+  backPath: "/products/dosing-systems",
+  backLabel: "Back to Dosing Systems",
+};
+
+export const dosingSystemProducts: Product[] = [
+  {
+    id: "chemical-dosing-pumps",
+    title: "Chemical Dosing Pumps",
+    description:
+      "Metering pumps for controlled chemical injection into drinking water, process water, and pool circuits.",
+    image: dosingSystemsImage,
+    icon: <FlaskConical className="h-8 w-8 text-primary" />,
+    features: [],
+    overviewTitle: "Overview",
+    introduction:
+      "Chemical dosing pumps meter treatment chemicals into a water line at a set rate, so residual and water chemistry stay inside the operating range.\n\nUnits are built for continuous duty, with in-house control electronics, adjustable output, and protection against loss of flow and overdose.",
+    ...dosingBack,
+  },
+  {
+    id: "chlorine-dosing-systems",
+    title: "Chlorine Dosing Systems",
+    description:
+      "Chlorine dosing for residual control in potable water and swimming pool circuits.",
+    image: dosingSystemsImage,
+    icon: <Droplets className="h-8 w-8 text-primary" />,
+    features: [],
+    overviewTitle: "Overview",
+    introduction:
+      "Chlorine dosing systems inject disinfectant in proportion to flow or to a measured residual, keeping the circuit inside the required range.\n\nControllers are programmable for rate and time, with optional flow input and building-management connection.",
+    ...dosingBack,
+  },
+  {
+    id: "ph-dosing-systems",
+    title: "pH Dosing Systems",
+    description: "Acid and alkali dosing for stable pH in treatment and pool applications.",
+    image: dosingSystemsImage,
+    icon: <Gauge className="h-8 w-8 text-primary" />,
+    features: [],
+    overviewTitle: "Overview",
+    introduction:
+      "pH dosing systems add acid or alkali against a measured value, holding pH steady for disinfection performance and equipment protection.\n\nThe controller supports setpoint dosing, a start delay, and an alarm on overfeed.",
+    ...dosingBack,
+  },
+];
+
+export const dosingSystemsProduct: Product = {
+  id: "dosing-systems",
+  title: "Dosing Systems",
+  description:
+    "Precision chemical dosing for drinking water, process water, and swimming pools, with in-house control electronics.",
+  image: dosingSystemsImage,
+  icon: <FlaskConical className="h-8 w-8 text-primary" />,
+  features: [],
+  overviewTitle: "Overview",
+  introduction: `Dosing systems meter treatment chemicals into a water supply at a controlled rate, holding disinfectant residual and water chemistry inside the range a site requires.
+
+Dosita designs & builds the control electronics in-house, with programmable dosing, layered protection, and options for flow input & building-management integration. The range covers drinking water, process water, & swimming pools, in standard units and custom-built stations.`,
+  subProducts: dosingSystemProducts,
+};
 
 export const swimmingPoolProducts: Product[] = [
   {

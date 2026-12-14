@@ -1,7 +1,7 @@
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { Link } from "react-router-dom";
-import { Droplets, Waves } from "lucide-react";
+import { Droplets, FlaskConical, Waves } from "lucide-react";
 
 const Products = () => {
   const categories = [
@@ -16,6 +16,12 @@ const Products = () => {
       title: "Swimming Pool",
       path: "/products/swimming-pool",
       icon: <Waves className="h-16 w-16 text-primary" strokeWidth={1.25} />,
+    },
+    {
+      id: "dosing-systems",
+      title: "Dosing Systems",
+      path: "/products/dosing-systems",
+      icon: <FlaskConical className="h-16 w-16 text-primary" strokeWidth={1.25} />,
     },
   ];
 
@@ -40,7 +46,7 @@ const Products = () => {
       {/* Categories */}
       <section className="pb-32">
         <div className="mx-auto max-w-6xl px-6">
-          <div className="grid gap-8 md:grid-cols-2">
+          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {categories.map((category) => (
               <Link
                 key={category.id}
